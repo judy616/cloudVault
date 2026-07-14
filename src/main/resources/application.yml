@@ -1,0 +1,44 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: cloudvault
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/cloudvault}
+    username: ${DB_USERNAME:cloudvault}
+    password: ${DB_PASSWORD:cloudvault}
+  sql:
+    init:
+      mode: ${SQL_INIT_MODE:always}
+      schema-locations: classpath:schema.sql
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: ${MAX_FILE_SIZE:50MB}
+      max-request-size: ${MAX_REQUEST_SIZE:50MB}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:Zm9yLWxvY2FsLWRldi1vbmx5LWNoYW5nZS10aGlzLXNlY3JldC1rZXktdmFsdWU=}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+aws:
+  region: ${AWS_REGION:us-east-1}
+  s3:
+    bucket: ${AWS_S3_BUCKET:cloudvault-dev-bucket}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.cloudvault: INFO
+    org.springframework.security: INFO

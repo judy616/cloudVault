@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CloudVault</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<div id="authView" class="auth-layout">
+    <section class="auth-brand" aria-label="CloudVault overview">
+        <div class="brand-mark" aria-hidden="true">CV</div>
+        <p class="eyebrow">Secure cloud storage</p>
+        <h1><span>Cloud</span><em>Vault</em></h1>
+        <p class="auth-copy">
+            A polished cloud file vault built with Spring Boot, JWT, PostgreSQL, Docker, and AWS S3.
+        </p>
+        <div class="tech-strip">
+            <span>AWS S3</span>
+            <span>JWT</span>
+            <span>PostgreSQL</span>
+        </div>
+    </section>
+
+    <section class="auth-panel" aria-live="polite">
+        <div class="panel-title">
+            <p class="eyebrow">Account</p>
+            <h2 id="authTitle">Sign in</h2>
+        </div>
+
+        <form id="authForm" class="form-stack">
+            <label id="nameGroup" class="field hidden">
+                <span>Name</span>
+                <input id="nameInput" name="name" autocomplete="name" placeholder="Judy A">
+            </label>
+
+            <label class="field">
+                <span>Email</span>
+                <input id="emailInput" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </label>
+
+            <label class="field">
+                <span>Password</span>
+                <input id="passwordInput" name="password" type="password" autocomplete="current-password" placeholder="Minimum 8 characters" required>
+            </label>
+
+            <button id="authSubmit" class="primary-button" type="submit">Sign in</button>
+        </form>
+
+        <button id="authModeButton" class="link-button" type="button">Create account instead</button>
+    </section>
+</div>
+
+<div id="vaultView" class="vault-layout hidden">
+    <aside class="sidebar">
+        <div class="logo-row">
+            <div class="brand-mark small" aria-hidden="true">CV</div>
+            <div>
+                <strong>Cloud<em>Vault</em></strong>
+                <span>Portfolio storage</span>
+            </div>
+        </div>
+
+        <nav class="nav-list" aria-label="CloudVault pages">
+            <button class="nav-link active" type="button" data-page="dashboard">Dashboard</button>
+            <button class="nav-link" type="button" data-page="files">Files</button>
+            <button class="nav-link" type="button" data-page="upload">Upload</button>
+            <button class="nav-link" type="button" data-page="about">About</button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span id="sidebarEmail">Signed in</span>
+            <button id="logoutButton" class="secondary-button" type="button">Sign out</button>
+        </div>
+    </aside>
+
+    <main class="workspace">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow" id="pageEyebrow">Dashboard</p>
+                <h2 id="pageTitle">Storage overview</h2>
+            </div>
+            <div class="user-pill">
+                <span id="userInitials">CV</span>
+                <strong id="userName">User</strong>
+            </div>
+        </header>
+
+        <section id="dashboardPage" class="page active-page">
+            <div class="metrics-grid">
+                <article class="metric-card storage-card">
+                    <div class="metric-heading">
+                        <div>
+                            <span>Storage used</span>
+                            <strong id="storagePercent">0%</strong>
+                        </div>
+                        <small id="storageLimit">of 5 GB</small>
+                    </div>
+                    <div class="storage-meter" aria-label="Storage usage">
+                        <span id="storageMeterFill"></span>
+                    </div>
+                    <p id="storageMeterText">0 B used</p>
+                </article>
+
+                <article class="metric-card">
+                    <span>Total files</span>
+                    <strong id="fileCount">0</strong>
+                    <small>private objects</small>
+                </article>
+
+                <article class="metric-card">
+                    <span>Largest file</span>
+                    <strong id="largestFile">0 B</strong>
+                    <small id="latestUpload">No uploads yet</small>
+                </article>
+            </div>
+
+            <section class="section-block">
+                <div class="section-title">
+                    <div>
+                        <p class="eyebrow">Recent</p>
+                        <h3>Latest uploads</h3>
+                    </div>
+                    <button class="secondary-button" type="button" data-page-target="files">View files</button>
+                </div>
+                <div id="recentList" class="file-list compact"></div>
+                <div id="recentEmpty" class="empty-state hidden">
+                    <strong>No uploads yet</strong>
+                    <span>Your latest files will appear here.</span>
+                </div>
+            </section>
+        </section>
+
+        <section id="filesPage" class="page">
+            <div class="toolbar">
+                <label class="search-field">
+                    <span>Search</span>
+                    <input id="searchInput" placeholder="Search by file name">
+                </label>
+                <button id="refreshButton" class="secondary-button" type="button">Refresh</button>
+            </div>
+
+            <div id="fileList" class="file-list"></div>
+            <div id="emptyState" class="empty-state hidden">
+                <strong>No files found</strong>
+                <span>Upload a file or adjust your search.</span>
+            </div>
+        </section>
+
+        <section id="uploadPage" class="page">
+            <form id="uploadForm" class="upload-zone">
+                <div>
+                    <p class="eyebrow">AWS S3</p>
+                    <h3>Upload a file</h3>
+                    <p>Files go to S3. Only metadata stays in PostgreSQL.</p>
+                </div>
+                <input id="fileInput" type="file" required>
+                <button class="primary-button" type="submit">Upload to CloudVault</button>
+            </form>
+        </section>
+
+        <section id="aboutPage" class="page">
+            <div class="about-grid">
+                <article>
+                    <span>Backend</span>
+                    <strong>Spring Boot 3 + Java 21</strong>
+                    <p>Layered controllers, services, repositories, DTOs, validation, and global exceptions.</p>
+                </article>
+                <article>
+                    <span>Security</span>
+                    <strong>JWT + BCrypt</strong>
+                    <p>Authenticated users can access only their own files.</p>
+                </article>
+                <article>
+                    <span>Cloud</span>
+                    <strong>AWS S3</strong>
+                    <p>Actual file objects are stored in S3 while PostgreSQL stores metadata.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>
